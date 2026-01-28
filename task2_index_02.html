@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Landing Page</title>
+    <link rel="stylesheet" href="task2_style_02.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    
+    <nav>
+        <div class="logo">WebDevPro</div>
+        <ul class="nav-links">
+            <li><a href="#" data-target="home">Home</a></li>
+            <li><a href="#" data-target="features">Features</a></li>
+            <li><a href="#" data-target="about">About</a></li>
+            <li><a href="#" data-target="contact">Contact</a></li>
+        </ul>
+        <div class="burger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </nav>
+
+    <section id="home" class="section hero">
+        <img src="image_2.webp" alt="Profile Image" class="hero-img">
+        <h1>Build Stunning Websites</h1>
+        <p>Learn HTML, CSS & JavaScript to bring your ideas to life</p>
+        <button onclick="alert('Welcome to WebDevPro!')">Get Started</button>
+    </section>
+
+    <section id="features" class="section features">
+        <h2>Our Features</h2>
+        <div class="feature-cards">
+            <div class="card">
+                <i class="fas fa-code"></i>
+                <h3>Clean Code</h3>
+                <p>Write semantic and maintainable HTML & CSS.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-paint-brush"></i>
+                <h3>Modern Design</h3>
+                <p>Create visually appealing and responsive layouts.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Responsive</h3>
+                <p>Your website will look great on any device.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section about">
+        <h2>About Me</h2>
+        <p>I am a passionate web developer building interactive websites that provide great user experience. I specialize in front-end development with HTML, CSS, and JavaScript.</p>
+    </section>
+
+    <section id="contact" class="section contact">
+        <h2>Contact Me</h2>
+        <form onsubmit="submitForm(event)">
+            <input type="text" placeholder="Your Name" required>
+
+            <br>
+
+            <input type="email" placeholder="Email Address" required>
+
+            <br>
+            
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+ 
+    <footer>
+        <p>© 2026 WebDevPro</p>
+        <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </footer>
+
+
+    <script>
+        
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+
+        function submitForm(e) {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent.');
+            e.target.reset();
+        }
+
+
+        const links = document.querySelectorAll('nav ul li a');
+        const sections = document.querySelectorAll('.section');
+
+        links.forEach(link => {
+            link.addEventListener('click', e => {
+                const target = link.getAttribute('data-target');
+                sections.forEach(sec => {
+                    if(sec.id === target) {
+                        sec.style.display = 'block';
+                    } else {
+                        sec.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+     
+        sections.forEach(sec => {
+            if(sec.id !== 'home') sec.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
